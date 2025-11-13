@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusNest Hub - Find Your Perfect Student Accommodation in D.Y.Patil College of Engineering</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-university"></i>
+                <span>CampusNest Hub</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" data-page="home">Home</a>
+                <a href="#hostels" class="nav-link" data-page="hostels">Hostels</a>
+                <a href="#mess" class="nav-link" data-page="mess">Mess</a>
+                <a href="#contact" class="nav-link" data-page="contact">Contact</a>
+                <a href="#login" class="nav-link" data-page="login" id="login-nav-link">Login</a>
+                <a href="#logout" class="nav-link hidden" id="logout-nav-link" onclick="logout()">Logout</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Page -->
+    <section id="login" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Welcome Back</h2>
+                    <p>Login to your CampusNest Hub account</p>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="login-email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input type="email" id="login-email" name="email" placeholder="Enter your email" value="student@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" id="login-password" name="password" placeholder="Enter your password" value="123456" required>
+                        <span class="toggle-password" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="toggle-password-icon"></i>
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-login">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login
+                        </button>
+                    </div>
+                    <div class="form-footer">
+                        <p>Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+                    </div>
+                </form>
+                <div id="login-error" class="error-message hidden"></div>
+                <div id="login-success" class="success-message hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Account</h3>
+                <span class="close" onclick="closeRegisterModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="register-form" class="register-form">
+                    <div class="form-group">
+                        <label for="register-name">
+                            <i class="fas fa-user"></i>
+                            Full Name
+                        </label>
+                        <input type="text" id="register-name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input type="email" id="register-email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" id="register-password" name="password" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-role">
+                            <i class="fas fa-user-tag"></i>
+                            I am a
+                        </label>
+                        <select id="register-role" name="role" required>
+                            <option value="">Select your role</option>
+                            <option value="student">Student</option>
+                            <option value="owner">Owner</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i>
+                            Register
+                        </button>
+                    </div>
+                </form>
+                <div id="register-error" class="error-message hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <section id="home" class="page">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Find Your Perfect Student Accommodation</h1>
+                <p class="hero-description">
+                    Discover the best hostels, rooms, and mess facilities near your college. 
+                    Connect with verified owners and find your ideal student home.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showPage('hostels')">
+                        <i class="fas fa-bed"></i>
+                        Find Hostel/Room
+                    </button>
+                    <button class="btn btn-secondary" onclick="showPage('mess')">
+                        <i class="fas fa-utensils"></i>
+                        Find Mess
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <div class="hero-card-image">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop" alt="Student Housing">
+                    </div>
+                    <div class="hero-card-content">
+                        <h3>Student Housing</h3>
+                        <p>Safe & Affordable</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <div class="container">
+                <h2 class="section-title">Why Choose CampusNest Hub?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Verified Listings</h3>
+                        <p>All hostels and mess are verified for safety and quality</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Near College</h3>
+                        <p>Find accommodations within walking distance</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-comments"></i>
+                        <h3>Direct Contact</h3>
+                        <p>Message owners directly for quick responses</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hostels Page -->
+    <section id="hostels" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">Available Hostels & Rooms</h1>
+                <p class="page-subtitle">Find your perfect student accommodation at D.Y.Patil College of Engineering</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label for="price-filter">Price Range:</label>
+                    <select id="price-filter">
+                        <option value="all">All Prices</option>
+                        <option value="1000-2000">₹1000 - ₹2,000</option>
+                        <option value="2000-3000">₹2,000 - ₹3,000</option>
+                        <option value="3000+">₹3,000+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="distance-filter">Distance:</label>
+                    <select id="distance-filter">
+                        <option value="all">All Distances</option>
+                        <option value="0-1">Within 1 km</option>
+                        <option value="1-2">1-2 km</option>
+                        <option value="2+">2+ km</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="hostels-grid" id="hostels-grid">
+                <!-- Hostel Card 1 -->
+                <div class="hostel-card">
+                    <div class="card-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Vithumauli Nivas</h3>
+                        <p class="card-subtitle">Near College Gate</p>
+                        <div class="card-details">
+                            <span class="price">₹3,000/month</span>
+                            <span class="distance">0.5 km</span>
+                        </div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543210</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">WiFi</span>
+                            <span class="feature-tag">AC</span>
+                            <span class="feature-tag">Parking</span>
+                            <span class="feature-tag">Security</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Vithumauli Nivas')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Vithumauli Nivas')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hostel Card 2 -->
+                <div class="hostel-card">
+                    <div class="card-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Swami Samarth Bulding</h3>
+                        <p class="card-subtitle">College Road</p>
+                        <div class="card-details">
+                            <span class="price">₹3,500/month</span>
+                            <span class="distance">0.8 km</span>
+                        </div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543211</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">WiFi</span>
+                            <span class="feature-tag">Laundry</span>
+                            <span class="feature-tag">Study Room</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Swami Samarth Bulding')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Swami Samarth Bulding')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hostel Card 3 -->
+                <div class="hostel-card">
+                    <div class="card-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Patil Rooms</h3>
+                        <p class="card-subtitle">Behind College</p>
+                        <div class="card-details">
+                            <span class="price">₹2,500/month</span>
+                            <span class="distance">1.2 km</span>
+                        </div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543212</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">WiFi</span>
+                            <span class="feature-tag">AC</span>
+                            <span class="feature-tag">Gym</span>
+                            <span class="feature-tag">Cafeteria</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Patil Rooms')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Patil Rooms')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hostel Card 4 -->
+                <div class="hostel-card">
+                    <div class="card-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Shivkrupa Hostel</h3>
+                        <p class="card-subtitle">Main Street</p>
+                        <div class="card-details">
+                            <span class="price">₹1,700/month</span>
+                            <span class="distance">1.5 km</span>
+                        </div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543213</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">WiFi</span>
+                            <span class="feature-tag">Parking</span>
+                            <span class="feature-tag">Common Room</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Shivkrupa Hostel')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Shivkrupa Hostel')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hostel Card 5 -->
+                <div class="hostel-card">
+                    <div class="card-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Gurumauli</h3>
+                        <p class="card-subtitle">College Area</p>
+                        <div class="card-details">
+                            <span class="price">₹4,500/month</span>
+                            <span class="distance">0.3 km</span>
+                        </div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543214</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">WiFi</span>
+                            <span class="feature-tag">AC</span>
+                            <span class="feature-tag">Security</span>
+                            <span class="feature-tag">Laundry</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Gurumauli')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Gurumauli')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hostel Card 6 -->
+                <div class="hostel-card">
+                    <div class="card-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Samarth PG Rooms</h3>
+                        <p class="card-subtitle">Near Bus Stop</p>
+                        <div class="card-details">
+                            <span class="price">₹4,500/month</span>
+                            <span class="distance">2.0 km</span>
+                        </div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543215</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">WiFi</span>
+                            <span class="feature-tag">Common Kitchen</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Samarth PG Rooms')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Samarth PG Rooms')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mess Page -->
+    <section id="mess" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">Mess & Food Services</h1>
+                <p class="page-subtitle">Find the best mess facilities at D.Y.Patil college of Engineering </p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label for="food-type-filter">Food Type:</label>
+                    <select id="food-type-filter">
+                        <option value="all">All Types</option>
+                        <option value="veg">Vegetarian</option>
+                        <option value="non-veg">Non-Vegetarian</option>
+                        <option value="both">Both</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="rate-filter">Monthly Rate:</label>
+                    <select id="rate-filter">
+                        <option value="all">All Rates</option>
+                        <option value="0-2000">₹0 - ₹2,000</option>
+                        <option value="2000-4000">₹2,000 - ₹4,000</option>
+                        <option value="4000+">₹4,000+</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mess-grid" id="mess-grid">
+                <!-- Mess Card 1 -->
+                <div class="mess-card">
+                    <div class="card-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Gurav Mess</h3>
+                        <p class="card-subtitle">College Road</p>
+                        <span class="food-type both">BOTH</span>
+                        <div class="monthly-rate">₹2,500/month</div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543220</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">Fresh Food</span>
+                            <span class="feature-tag">Hygienic</span>
+                            <span class="feature-tag">Timely Service</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Gurav Mess')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Gurav Mess')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mess Card 2 -->
+                <div class="mess-card">
+                    <div class="card-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Mahalaxmi Mess</h3>
+                        <p class="card-subtitle">Near College Gate</p>
+                        <span class="food-type veg">VEG</span>
+                        <div class="monthly-rate">₹2,000/month</div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543221</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">Pure Vegetarian</span>
+                            <span class="feature-tag">Organic</span>
+                            <span class="feature-tag">Home-style</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Mahalaxmi Mess')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Mahalaxmi Mess')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mess Card 3 -->
+                <div class="mess-card">
+                    <div class="card-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Govind Mess</h3>
+                        <p class="card-subtitle">Main Street</p>
+                        <span class="food-type non-veg">NON-VEG</span>
+                        <div class="monthly-rate">₹3,500/month</div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543222</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">Non-Veg Special</span>
+                            <span class="feature-tag">Spicy Food</span>
+                            <span class="feature-tag">Evening Snacks</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Govind Mess')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Govind Mess')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mess Card 4 -->
+                <div class="mess-card">
+                    <div class="card-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Saikrupa Mess</h3>
+                        <p class="card-subtitle">Behind College</p>
+                        <span class="food-type veg">VEG</span>
+                        <div class="monthly-rate">₹3,000/month</div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543223</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">Healthy Options</span>
+                            <span class="feature-tag">Diet Food</span>
+                            <span class="feature-tag">Fresh Vegetables</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Saikrupa')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Saikrupa')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mess Card 5 -->
+                <div class="mess-card">
+                    <div class="card-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Family Mess</h3>
+                        <p class="card-subtitle">College Area</p>
+                        <span class="food-type both">BOTH</span>
+                        <div class="monthly-rate">₹2,800/month</div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543224</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">Family Style</span>
+                            <span class="feature-tag">Comfortable</span>
+                            <span class="feature-tag">Flexible Timings</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Family Mess')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Family Mess')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mess Card 6 -->
+                <div class="mess-card">
+                    <div class="card-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Nikam Mess</h3>
+                        <p class="card-subtitle">Near Bus Stop</p>
+                        <span class="food-type both">BOTH</span>
+                        <div class="monthly-rate">₹1,800/month</div>
+                        <div class="contact-info" style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-phone" style="color: #4CAF50;"></i>
+                            <span style="font-size: 14px; color: #333;">+91 9876543225</span>
+                        </div>
+                        <div class="card-features">
+                            <span class="feature-tag">Quick Service</span>
+                            <span class="feature-tag">Affordable</span>
+                            <span class="feature-tag">Student Friendly</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-message" onclick="messageOwner('Nikam Mess')">
+                                <i class="fas fa-comment"></i>
+                                Message Owner
+                            </button>
+                            <button class="btn-view" onclick="viewDetails('Nikam Mess')">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Message Page -->
+    <section id="contact" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">Contact & Support</h1>
+                <p class="page-subtitle">Get in touch with us or message property owners</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 9172325702</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@campusnesthub.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>D.Y.Patil College of Engineering and Technology , Kasba Bawda , Kolhapur</span>
+                    </div>
+                </div>
+
+                <div class="message-section">
+                    <h3>Send a Message</h3>
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message received">
+                                <div class="message-content">
+                                    <p>Hello! How can I help you find the perfect accommodation?</p>
+                                    <span class="message-time">10:30 AM</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="message-input" placeholder="Type your message here..." maxlength="500">
+                            <button id="send-button" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Message Sent Successfully!</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <i class="fas fa-check-circle"></i>
+                <p>Your message has been sent to the property owner. They will get back to you soon!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 id="details-title">Property Details</h3>
+                <span class="close" onclick="closeDetailsModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="details-body" style="padding: 20px;">
+                <!-- Details will be populated by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeDetailsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
